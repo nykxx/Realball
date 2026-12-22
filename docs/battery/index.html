@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>バッテリーガイド ｜ Realball 無線版</title>
+<style>
+@media print{nav{display:none}}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#1c1c1c;--red:#c8102e;--a:#1660b0;--b:#7a3e9d;--c:#b35600;--line:#bbb}
+body{margin:0;background:#ddd;color:var(--ink);font:10.5pt/1.6 "Noto Sans CJK JP","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:6mm auto;padding:13mm 15mm 14mm;background:#fff;position:relative;overflow:hidden}
+@media print{body{background:#fff}.page{margin:0;break-after:page}.page:last-child{break-after:auto}}
+h1{font-size:23pt;line-height:1.25;margin:0 0 1mm}
+h2{font-size:15pt;line-height:1.3;margin:5mm 0 2mm}
+h2:first-child{margin-top:0}
+h3{font-size:12pt;margin:0 0 1mm;line-height:1.4}
+p{margin:0 0 2mm}
+.lead{font-size:11pt}
+.foot{position:absolute;left:15mm;right:15mm;bottom:6mm;font-size:8.5pt;color:#555;display:flex;justify-content:space-between}
+.rules{background:var(--red);color:#fff;margin:2mm -15mm 0;padding:3mm 15mm}
+.rules ol{margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:10mm 1fr;padding:1mm 0;border-top:.3mm solid #ffffff66}
+.rules li:first-child{border:0}
+.rules li::before{content:counter(r);font-size:19pt;font-weight:700;line-height:1.1}
+.rules b{font-size:13pt;display:block;line-height:1.4}
+.rules span{font-size:10pt;line-height:1.5}
+table{border-collapse:collapse;width:100%}
+th,td{border:.3mm solid var(--line);padding:1.6mm 2mm;text-align:center;vertical-align:middle;line-height:1.4}
+thead th{background:#eee;font-size:9.5pt}
+.pick td{font-size:11pt}
+.pick td b{font-size:13pt}
+.tag{display:inline-block;width:8mm;height:8mm;line-height:8mm;border-radius:50%;color:#fff;font-weight:700;font-size:13pt;text-align:center}
+.A{background:var(--a)}.B{background:var(--b)}.C{background:var(--c)}
+.ng{color:var(--red);font-weight:700}
+small{font-size:9pt;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.step{display:grid;grid-template-columns:1fr 62mm;gap:5mm;padding:2.2mm 0;border-top:.3mm solid var(--line)}
+.step h3 i{font-style:normal;color:var(--red);margin-right:1.5mm}
+.warn{border:.6mm solid var(--red);padding:2mm 3mm;margin:2mm 0}
+.warn b{color:var(--red)}
+.ph{margin:0;align-self:start}
+.ph img{display:block;width:100%;height:auto;border-radius:1.5mm}
+.ph figcaption{font-size:9pt;line-height:1.45;margin-top:1.2mm;color:#333}
+.ph[data-photo="06_ports"]{display:grid;grid-template-columns:95mm 1fr;gap:4mm;align-items:center;margin-top:3mm}.ph[data-photo="06_ports"] figcaption{font-size:10.5pt}
+.ph[data-photo="01_label"]{display:grid;grid-template-columns:70mm 1fr;gap:4mm;align-items:center;margin-top:2mm}.ph[data-photo="01_label"] figcaption{font-size:10.5pt}
+ul{margin:0 0 2mm;padding-left:5mm}li{margin:.6mm 0}
+.chk{list-style:none;padding:0;margin:0}.chk li{padding-left:7mm;position:relative;margin:1.4mm 0}
+.chk li::before{content:"";position:absolute;left:0;top:1mm;width:4mm;height:4mm;border:.4mm solid #333}
+svg{display:block;width:100%}
+svg text{font-family:inherit}
+.jp{border:.6mm solid #1c1c1c;padding:2mm 3mm;margin-top:3mm}.jp ol{margin:0;padding-left:6mm;font-size:9.5pt;line-height:1.5}.jp li{margin:0}
+</style><link rel="stylesheet" href="screen.css" media="screen"></head><body>
+<nav><a href="../index.html">← ガイド一覧</a><a href="https://github.com/nykxx/zmk-config-realball">無線版のFW（ZMK）↗</a><a href="battery_guide.pdf">印刷用PDF ↓</a></nav>
+
+<section class="page">
+<h1>電池をつなぐ前に読んでください</h1>
+<p class="lead">Realball コントローラー（XIAO nRF52840 Plus版）の電池のつなぎ方です。リチウムイオン電池は、つなぎ方や充電の方法を間違えると、発熱や発火のおそれがあります。</p>
+<div class="rules"><ol>
+<li><div><b>＋と－を、テスターで確かめてからつなぐ</b><span>同じ形のコネクタでも、＋と－が逆の電池が売られています。線の色だけで判断しないでください。</span></div></li>
+<li><div><b>電池の容量で、コネクタを付ける場所を決める</b><span>J8とJ11には同じコネクタが付きます。小さい電池をJ11につなぐと、電流が大きすぎて危険です。</span></div></li>
+<li><div><b>「1A charge」の充電口は、原則2000mAh以上の電池だけ</b><span>小さい電池には電流が大きすぎます。迷ったら、キーボードの奥にあるXIAOのUSB-Cで充電してください。</span></div></li>
+<li><div><b>電池の抜き差しは、USBを抜いて、スイッチOFFで</b><span>USBをつないだまま電池を逆に挿すと、基板の保護が働かないことがあります。</span></div></li>
+<li><div><b>「保護回路付き」で「満充電4.2V」の電池だけを使う</b><span>この基板には、電池の使いすぎ（過放電）やショートを止める回路がありません。</span></div></li>
+</ol></div>
+
+<h2>あなたの電池はどれですか</h2>
+<p>電池に書かれた容量（mAh）を見てA・B・Cを選び、<b>その行のとおりに</b>つないでください。JP1のはんだ付けとコネクタの取り付けは、3ページの手順で行います。</p>
+<table class="pick">
+<thead><tr><th>タイプ</th><th>電池の容量</th><th>コネクタを<br>付ける場所</th><th>JP1の<br>はんだ付け</th><th>XIAOの<br>USB-Cで充電</th><th>「1A charge」<br>で充電</th></tr></thead>
+<tr><td><span class="tag A">A</span></td><td><b>600mAh未満</b><br><small>小さいLiPo</small></td><td><b>J8</b></td><td>中央と<b>左</b></td><td>○</td><td class="ng">使わない<br><small>充電されません</small></td></tr>
+<tr><td><span class="tag B">B</span></td><td><b>600mAh以上<br>2000mAh未満</b></td><td><b>J11</b></td><td>中央と<b>右</b></td><td>○</td><td class="ng">× 使わない<br><small>例外は下の※</small></td></tr>
+<tr><td><span class="tag C">C</span></td><td><b>2000mAh以上</b><br><small>大きいLiPo・18650</small></td><td><b>J11</b></td><td>中央と<b>右</b></td><td>○</td><td>○</td></tr>
+</table>
+<p style="margin-top:2mm"><small><b>※ 1000mAh以上で、電池の仕様書に「最大充電電流 1.1A以上」と書かれているものだけは使えます。</b>書かれていなければ使わないでください。<br>充電電流は、AのXIAO充電が約0.05A、B・CのXIAO充電が最大約0.4A、「1A charge」が約1Aです。どの充電でも、電池の仕様書の上限を超えないようにしてください。</small></p>
+<h2 style="margin-top:3mm">つなぐ直前の確認</h2>
+<div class="two"><ul class="chk"><li>USBケーブルを全部抜いた</li><li>スイッチがOFFになっている</li><li>容量を見て、A・B・Cのどれか確かめた</li></ul>
+<ul class="chk"><li>JP1とコネクタの場所が、タイプと合っている</li><li>テスターで＋と－を確かめた</li><li>基板の裏のピンを、テープで覆った</li></ul></div>
+<div class="foot"><span>電池のつなぎ方と注意 — Realball XIAO版</span><span>1 / 5</span></div>
+</section>
+
+<section class="page">
+<h2>基板のどこに何があるか</h2>
+<p>XIAOを奥（上）に向けて、部品の付いた面から見た図です。左手用も右手用も同じ基板です。</p>
+<svg viewBox="330 225 1720 1060" role="img" aria-label="基板の図。左下寄りにJ8、右寄りにJ11、左下にJP1、左右の端に1A chargeの充電口とスイッチ、奥の中央にXIAOのUSB-C">
+<image href="img/board.png" x="0" y="0" width="2384" height="1568" opacity=".55"/>
+<g stroke="#333" stroke-width="4">
+<rect x="1060" y="350" width="258" height="306" rx="30" fill="#fff"/>
+<rect x="1124" y="318" width="130" height="105" rx="14" fill="#cfd3d6"/>
+<rect x="421" y="730" width="104" height="133" rx="10" fill="#cfd3d6"/><rect x="1853" y="730" width="104" height="133" rx="10" fill="#cfd3d6"/>
+<rect x="440" y="1005" width="50" height="112" fill="#cfd3d6"/><rect x="1889" y="1005" width="50" height="112" fill="#cfd3d6"/>
+<rect x="405" y="1018" width="35" height="26" fill="#333"/><rect x="1939" y="1018" width="35" height="26" fill="#333"/>
+</g>
+<g fill="#fff" stroke-width="10"><rect x="797" y="1000" width="93" height="118" stroke="#1660b0"/><rect x="1470" y="912" width="93" height="118" stroke="#b35600"/></g>
+<rect x="648" y="1160" width="70" height="46" rx="20" fill="none" stroke="#c8102e" stroke-width="7"/>
+<g font-size="40" font-weight="700" text-anchor="middle">
+<text x="1189" y="530" font-size="38">XIAO</text>
+<text x="829" y="1045" fill="#c8102e" font-size="46">＋</text><text x="862" y="1043" font-size="40">－</text>
+<text x="1502" y="957" fill="#c8102e" font-size="46">＋</text><text x="1535" y="955" font-size="40">－</text>
+</g>
+<g font-weight="700" font-size="36">
+<g text-anchor="middle">
+<rect x="905" y="232" width="568" height="62" rx="8" fill="#1c1c1c"/><text x="1189" y="276" fill="#fff">XIAOのUSB-C（A・B・C共通）</text>
+<path d="M1189 294v22" stroke="#1c1c1c" stroke-width="6"/>
+<rect x="345" y="405" width="440" height="108" rx="8" fill="#c8102e"/><text x="565" y="448" fill="#fff">「1A charge」の充電口</text><text x="565" y="494" fill="#fff">原則 C（2000mAh以上）</text>
+<path d="M431 513V726" stroke="#c8102e" stroke-width="6"/>
+<rect x="1595" y="405" width="440" height="108" rx="8" fill="#c8102e"/><text x="1815" y="448" fill="#fff">「1A charge」の充電口</text><text x="1815" y="494" fill="#fff">原則 C（2000mAh以上）</text>
+<path d="M1957 513V726" stroke="#c8102e" stroke-width="6"/>
+<rect x="690" y="870" width="306" height="104" rx="8" fill="#1660b0"/><text x="843" y="912" fill="#fff">J8</text><text x="843" y="957" fill="#fff">A 600mAh未満</text>
+<path d="M843 974v22" stroke="#1660b0" stroke-width="6"/>
+<rect x="1350" y="782" width="333" height="104" rx="8" fill="#b35600"/><text x="1516" y="824" fill="#fff">J11</text><text x="1516" y="869" fill="#fff">B・C 600mAh以上</text>
+<path d="M1516 886v22" stroke="#b35600" stroke-width="6"/>
+<rect x="500" y="1226" width="366" height="56" rx="8" fill="#c8102e"/><text x="683" y="1267" fill="#fff">JP1（電池の設定）</text>
+<path d="M683 1209v20" stroke="#c8102e" stroke-width="6"/>
+<rect x="505" y="1032" width="222" height="106" rx="8" fill="#1c1c1c"/><text x="616" y="1073" fill="#fff">スイッチ</text><text x="616" y="1120" fill="#fff">奥側がON</text>
+<rect x="1652" y="1032" width="222" height="106" rx="8" fill="#1c1c1c"/><text x="1763" y="1073" fill="#fff">スイッチ</text><text x="1763" y="1120" fill="#fff">奥側がON</text>
+</g></g>
+</svg>
+<p style="margin-top:2mm"><small>スイッチは、左右のどちらか片方にだけ付いています。J8とJ11のコネクタは付いていないので、使う方にだけ取り付けます（3ページ）。図の＋と－は、コネクタを上から見たときの位置です（どちらも<b>左が＋</b>）。</small></p>
+
+<h2>使ってよい電池・使えない電池</h2>
+<div class="two">
+<div><h3>使える電池（次のすべてに当てはまるもの）</h3>
+<ul><li>リチウムイオン電池、またはLiPo電池</li><li>1セル（表示が3.7V前後）で、満充電が4.2V</li><li>保護回路付き（「PCM付き」「Protected」など）</li><li>容量（mAh）が書いてある</li><li>コネクタがJST PH（2ピン、2.0mm間隔）</li></ul>
+<p><small>18650を使うときは、電池ホルダーの線をJ11につなぎます。電池をホルダーに入れる向きも確かめてください。</small></p></div>
+<div><h3 class="ng">使えない電池</h3>
+<ul><li>満充電が4.35Vや4.4Vのもの（LiHV、HVなど）</li><li>リン酸鉄リチウム（LiFePO4、3.2V）</li><li>2セル以上のもの（7.4Vなど）</li><li>乾電池、ニッケル水素電池</li><li>膨らみ、へこみ、傷、液もれのあるもの</li><li>ほかの製品から取り外したもの</li></ul></div></div>
+<figure class="ph" data-photo="01_label"><img src="photos/01_label.jpg" alt="電池のラベルの容量と電圧の表示"><figcaption>容量（この例は1100mAh＝Bタイプ）と3.7Vの表示を確かめる</figcaption></figure>
+<div class="foot"><span>電池のつなぎ方と注意 — Realball XIAO版</span><span>2 / 5</span></div>
+</section>
+
+<section class="page">
+<h2>取り付け（電池をつなぐ前に）</h2>
+<p>はんだ付けは、<b>電池をつながずに</b>行います。用意するもの：はんだごて、はんだ、ニッパー、テスター、絶縁テープ（カプトンテープなど）、コネクタ JST PH 2ピン横型（S2B-PH-K-S）1個。</p>
+
+<div class="step"><div><h3><i>手順1</i>電池のタイプを決め、USBを抜いてスイッチをOFFにする</h3>
+<p>1ページの表で、A・B・Cのどれかを決めます。</p>
+<h3 style="margin-top:3mm"><i>手順2</i>JP1をはんだでつなぐ</h3>
+<p><b>Aは中央と左、B・Cは中央と右</b>をつなぎます。テスターの導通モードで、中央と<b>使わない側がつながっていない</b>ことを確かめます。</p>
+<svg viewBox="0 0 520 128" style="width:91mm" role="img" aria-label="JP1のつなぎ方。Aは中央と左、BとCは中央と右。3つ全部つなぐのは禁止">
+<defs><g id="j"><rect width="130" height="54" rx="27" fill="#2f5a45"/><path d="M34 8h8v38h-8a19 19 0 0 1 0-38z" fill="#e8c840"/><rect x="50" y="8" width="30" height="38" fill="#e8c840"/><path d="M96 8h-8v38h8a19 19 0 0 0 0-38z" fill="#e8c840"/></g></defs>
+<g text-anchor="middle" font-size="18" font-weight="700">
+<use href="#j" x="10" y="6"/><rect x="24" y="17" width="54" height="32" rx="14" fill="#b9bec3" stroke="#555"/><text x="75" y="86" fill="#1660b0">A（J8）</text><text x="75" y="110" font-size="15">中央と左</text>
+<use href="#j" x="190" y="6"/><rect x="242" y="17" width="54" height="32" rx="14" fill="#b9bec3" stroke="#555"/><text x="255" y="86" fill="#b35600">B・C（J11）</text><text x="255" y="110" font-size="15">中央と右</text>
+<use href="#j" x="370" y="6"/><rect x="384" y="17" width="102" height="32" rx="14" fill="#b9bec3" stroke="#555"/><path d="M385 2l100 62M485 2L385 64" stroke="#c8102e" stroke-width="8"/><text x="435" y="86" fill="#c8102e">禁止</text><text x="435" y="110" font-size="15">3つ全部つなぐ</text></g></svg>
+</div><figure class="ph" data-photo="02_jp1"><img src="photos/02_jp1.jpg" alt="JP1をはんだでつないだところ"><figcaption>B・Cの例：中央と右をはんだでつないだJP1</figcaption></figure></div>
+
+<div class="step"><div><h3><i>手順3</i>コネクタを、使う方にだけ取り付ける</h3>
+<p><b>AはJ8、B・CはJ11</b>です。もう一方には何も付けません。</p>
+<svg viewBox="0 0 520 190" style="width:91mm" role="img" aria-label="コネクタの向き。ピンを基板の＋印側の穴に入れ、差込口を基板の手前、XIAOと反対側に向ける">
+<rect width="520" height="190" fill="#2f5a45"/>
+<text x="20" y="30" fill="#fff" font-size="16">XIAO側（奥）</text><text x="20" y="180" fill="#fff" font-size="16">手前</text>
+<text x="66" y="62" fill="#f5d94a" font-size="30" font-weight="700" text-anchor="middle">＋</text>
+<circle cx="86" cy="62" r="9" fill="#e8c840"/><circle cx="146" cy="62" r="9" fill="#e8c840"/>
+<rect x="58" y="72" width="116" height="92" fill="#fff" stroke="#333" stroke-width="3"/><rect x="72" y="138" width="88" height="26" fill="#bbb"/>
+<path d="M116 170v12" stroke="#fff" stroke-width="3"/>
+<g fill="#fff" font-size="17"><text x="200" y="58" font-weight="700">ピン側を奥（＋印の側）に</text><text x="200" y="84">基板の白い枠に合わせて置く</text><text x="200" y="128" font-weight="700">差込口は手前を向く</text><text x="200" y="154">浮かないよう押さえ、裏からはんだ付け</text></g></svg>
+<p style="margin-top:2mm">はんだ付けのあと、裏に出たピンを短く切り、<b>絶縁テープで覆います</b>。電池が基板の下に入るためです。</p>
+</div><figure class="ph" data-photo="03_connector"><img src="photos/03_connector.jpg" alt="基板に取り付けたJSTコネクタ"><figcaption>J11に付けたコネクタ。＋印の側がピン、差込口は手前</figcaption></figure></div>
+
+<div class="jp"><h3>あとで電池のタイプを変えるとき</h3>
+<ol><li>USBと電池を<b>両方外す</b>。電池をつないだまま、はんだ付けをしない。</li>
+<li>JP1の今のはんだを吸い取り線で取り除き、中央と、新しく使う側だけをつなぐ。導通モードで、使わない側がつながっていないことを確かめる。</li>
+<li>新しく使う方にコネクタを取り付ける。古いコネクタは外す。外せないときは、差込口をテープでふさぎ、挿せないようにする。</li>
+<li>電池も、新しいタイプに合うものに替える。</li></ol></div>
+<div class="foot"><span>電池のつなぎ方と注意 — Realball XIAO版</span><span>3 / 5</span></div>
+</section>
+
+<section class="page">
+<h2>電池のつなぎ方</h2>
+<p>用意するもの：<b>テスター</b>（電圧計）。電池をつなぐ前に、もう一度USBを抜き、スイッチがOFFになっていることを確かめます。</p>
+<div class="step" style="border-top:0"><div><h3><i>手順4</i>電池の＋と－を、テスターで確かめる</h3>
+<svg viewBox="0 0 520 235" style="width:91mm" role="img" aria-label="基板の＋印の側に、電池の＋がくるようにする図">
+<rect width="520" height="105" fill="#2f5a45"/><g transform="translate(-115)"><text x="172" y="30" fill="#f5d94a" font-size="32" font-weight="700" text-anchor="middle">＋</text>
+
+<rect x="135" y="38" width="150" height="62" fill="#fff" stroke="#333" stroke-width="3"/><path d="M172 45v48M248 45v48" stroke="#999" stroke-width="8"/>
+<path d="M210 128v-22m-12 12l12-13 12 13" stroke="#333" stroke-width="4" fill="none"/>
+<rect x="145" y="132" width="130" height="46" fill="#f3f3f3" stroke="#333" stroke-width="3"/><path d="M172 178v50" stroke="#c8102e" stroke-width="10"/><path d="M248 178v50" stroke="#222" stroke-width="10"/>
+<g font-size="20" font-weight="700" text-anchor="middle"><text x="172" y="163" fill="#c8102e">＋</text><text x="248" y="163">－</text></g>
+</g><text x="200" y="62" fill="#fff" font-size="17">基板の＋印</text><text x="200" y="88" fill="#fff" font-size="17">（J8もJ11もある）</text><g font-size="17"><text x="200" y="135" font-weight="700">＋印の側が電池の＋</text><text x="200" y="160">反対側が電池の－</text><text x="200" y="196">＋印の側に赤、反対側に黒を当てる</text><text x="200" y="221" font-weight="700">3.0〜4.2Vなら正しい</text></g></svg>
+<p style="margin-top:2mm">プラグを挿す向きにしたとき、<b>基板の＋印の側にくる端子が電池の＋</b>になっていれば正しい向きです。テスターは直流電圧のレンジにし、左右の金属どうしが触れないようにしてください。</p>
+<div class="warn"><b>「－3.7」のようにマイナスが出たら、逆です。つながないでください。</b><br><small>自分で線を入れ替えず、＋と－の合った電池を用意してください。3.0V未満の電池も使わないでください。</small></div>
+</div><figure class="ph" data-photo="04_tester"><img src="photos/04_tester.jpg" alt="テスターで電池の電圧と極性を測っているところ"><figcaption>＋印の側の端子に赤、反対側に黒を当てる。写真のように、3.0〜4.2V程度のプラスの値が出れば正しい</figcaption></figure></div>
+<div class="step" style="padding-bottom:0"><div><h3><i>手順5</i>電池を挿す</h3>
+<p>固いときは無理に押し込まず、向きを確かめます。基板1枚に電池は1個だけです。</p>
+<h3><i>手順6</i>スイッチをONにして、様子を見る</h3>
+<p>数分間は目を離さず、熱やにおいがないか確かめます。おかしいと感じたら、すぐスイッチをOFFにして電池を外します。</p></div>
+<figure class="ph" data-photo="05_plug"><img src="photos/05_plug.jpg" alt="電池のプラグを基板に挿したところ"><figcaption>J11に挿したところ。赤い線（電池の＋）が＋印の側にくる</figcaption></figure></div>
+
+<h2 style="margin-top:4mm">ケースに入れるとき</h2>
+<ul><li>電池を押しつぶさない。線をケースや基板ではさまない。</li>
+<li>基板の裏のピンやはんだが電池に当たらないよう、テープで覆われていることを確かめる。</li>
+<li>ネジの先や工具を電池に当てない。傷つけた電池は使わない。</li></ul>
+<div class="foot"><span>電池のつなぎ方と注意 — Realball XIAO版</span><span>4 / 5</span></div>
+</section>
+
+<section class="page">
+<h2>充電のしかた</h2>
+<div style="display:block"><div><table>
+<thead><tr><th style="white-space:nowrap">タイプ</th><th>使う充電口</th><th>スイッチ</th><th>充電時間の目安</th></tr></thead>
+<tr><td><span class="tag A">A</span></td><td>XIAOのUSB-C</td><td><b>ON</b><br><small>OFFでは<br>充電されない</small></td><td>300mAhで<br>6時間以上</td></tr>
+<tr><td><span class="tag B">B</span></td><td>XIAOのUSB-C<br><small>1Aは1ページの※を確認</small></td><td>どちらでもよい</td><td>1000mAhで<br>3〜4時間以上</td></tr>
+<tr><td><span class="tag C">C</span></td><td>XIAOのUSB-C または<br>「1A&nbsp;charge」</td><td>どちらでもよい</td><td>3000mAhで<br><small>XIAO：9時間以上<br>1A：3時間以上</small></td></tr>
+</table></div>
+<figure class="ph" data-photo="06_ports"><img src="photos/06_ports.jpg" alt="XIAOのUSB-Cと1A chargeの充電口の位置"><figcaption>XIAOのUSB-C（奥の中央）と「1A charge」（左右の端）。試作基板のため、J8とJ11が両方付いています</figcaption></figure></div>
+<ul style="margin-top:3mm"><li>基板1枚につなぐ充電ケーブルは、<b>一度に1本だけ</b>にする。</li>
+<li>「1A charge」には、1.5A以上を出せるUSB充電器を使う。パソコンにはつながない。</li>
+<li>起きていて様子を見られるときに、燃えやすい物から離して充電する。終わったらケーブルを抜く。</li>
+<li>基板のランプは、<b>赤が充電中、緑が完了</b>。ただしJ11の電池専用です。Aの電池では目安になりません。</li>
+<li>長く使わないときは、スイッチをOFFにする。</li></ul>
+
+<h2 class="ng">こんなときは、すぐ使うのをやめる</h2>
+<div class="warn"><b>膨らんだ・熱い・変なにおいがする・変色した・液がもれた</b><br>安全に触れられるなら、USBを抜き、スイッチをOFFにして電池を外します。その電池は二度と使わないでください。</div>
+<div class="warn"><b>煙や火が出た</b><br>すぐに離れ、周りの人に知らせます。安全な場所から<b>119番</b>に電話してください。火が小さく安全に近づけるときだけ、大量の水をかけて消します。</div>
+
+<h2>捨てるとき</h2>
+<p>普通のごみに混ぜないでください。コネクタの金属部分をテープで覆い、お住まいの自治体の案内に従って出します。膨らんだ電池や傷のある電池は回収ボックスに入れず、自治体に相談してください。</p>
+
+<p style="margin-top:3mm;border-top:.3mm solid var(--line);padding-top:2mm"><small>参考：消費者庁「リチウムイオン電池使用製品による発火事故に注意しましょう」、総務省消防庁のリチウムイオン電池に関する案内　／　2026年12月</small></p>
+<div class="foot"><span>電池のつなぎ方と注意 — Realball XIAO版</span><span>5 / 5</span></div>
+</section>
+</body></html>

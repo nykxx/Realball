@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realball（有線版）の組み立て手順</title>
+<link rel="stylesheet" href="../style.css">
+<header id="top"><div><a class="brand" href="../index.html"><i></i>Realball</a>
+<a href="https://github.com/nykxx/vial-qmk/releases">FW配布先 ↗</a>
+<a class="pdf" href="Realball-v3-RP.pdf">印刷用PDF ↓</a></div></header>
+<main>
+<div class="hero"><div><small>REALBALL V3　 /　 RP2040-TINY</small>
+<h1>有線版の<br>組み立てガイド</h1>
+<a href="#step-1">手順を読む ↓</a></div>
+<img src="photos/case.jpg" alt="上下のケースを開いたRealballの内部配線"></div>
+<div class="columns">
+<nav aria-label="目次"><small>組み立て手順</small><a href="#step-1"><b>01</b>左右を決めて部品をそろえる</a>
+<a href="#step-2"><b>02</b>制御基板にはんだ付けし、FWを書き込む</a>
+<a href="#step-3"><b>03</b>電極基板にFFCをつなぎ、トップケースに組み込む</a>
+<a href="#step-4"><b>04</b>電極基板と制御基板を接続し、ケースを閉じる</a></nav>
+<article><p>以下の手順で電極基板と制御基板に部品をはんだ付けし、ケースに収めます。制御基板をケースに取り付ける前に、左右のRP2040-Tinyにファームウェア（FW）を書き込んでおきます。組み立て後は片側のUSBから給電します。電極基板は手順03で22極FFCを接続するまで、トップケースに取り付けずにおきます。</p>
+<section id="step-1"><h2>01　左右を決めて部品をそろえる</h2>
+<p><img src="layout.svg" alt="部品面から見た制御基板。USBを奥にすると左端がJ7、右端がJ1。JP2はTinyの左隣。"></p>
+<p>同じ制御基板を2枚使います。図の向きに並べ、左手用と右手用の目印を貼ります。左右のジャックは、差込口が互いに向き合うように、それぞれ<strong>基板の裏面</strong>に取り付けます。</p>
+<table>
+<thead>
+<tr>
+<th>作る側</th>
+<th>TRRSジャック</th>
+<th>JP2（左右判定）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>左手用</td>
+<td>右端の <strong>J1</strong> のみ</td>
+<td><strong>はんだでつなぐ</strong></td>
+</tr>
+<tr>
+<td>右手用</td>
+<td>左端の <strong>J7</strong> のみ</td>
+<td><strong>離したまま</strong></td>
+</tr>
+</tbody></table>
+<h3>制御基板の手はんだ部品（片手分）</h3>
+<table>
+<thead>
+<tr>
+<th>基板上の記号</th>
+<th>部品・型番</th>
+<th align="right">数量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>U2</td>
+<td>74HC4051D（16ピン）</td>
+<td align="right">1個</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>AD8616ARZ（8ピン）</td>
+<td align="right">1個</td>
+</tr>
+<tr>
+<td>J5</td>
+<td>Molex 200528-0220（22極、1 mmピッチ）</td>
+<td align="right">1個</td>
+</tr>
+<tr>
+<td>U1</td>
+<td>Waveshare RP2040-Tiny（USB小基板・8極ケーブル付き）</td>
+<td align="right">1組</td>
+</tr>
+<tr>
+<td>J1 または J7</td>
+<td>MJ-4PP-9（3.5 mm、4極）</td>
+<td align="right">1個</td>
+</tr>
+</tbody></table>
+<p>片手ごとに22極FFC、USB小基板と制御基板の固定ねじ、ケースを用意します。左右の接続にはストレート結線の4極TRRSケーブルを1本使います。</p>
+<h3>標準構成で実装しない部品</h3>
+<p>制御基板のJ3（I²C用）、R3・R4（I²Cのプルアップ抵抗）、J4（デバッグ用）は実装しません。LEDを使わない場合はJ8も空けておきます。</p>
+<p>標準の東プレ製スイッチでは、ハウジングとラバードームが光を遮ります。LEDを使わない場合、電極基板に取り付ける部品は<strong>22極FFCコネクタだけ</strong>です。LEDやコンデンサは不要です。</p>
+<p>左右の電源をつなぐジャンパ <strong>JP1</strong> は、左右とも出荷時のままにします。</p>
+</section>
+<section id="step-2"><h2>02　制御基板にはんだ付けし、FWを書き込む</h2>
+<p>USBとTRRSを抜いた状態で、J5を手前に置きます。白い基板の写真は左手用です。</p>
+<p><img src="photos/solder.jpg" alt="左手用の実装例。青いTinyの左に短絡済みのJP2、下端にJ5、左端に未使用のJ7が見える。"></p>
+<h3>U2・U3の向きを確認する</h3>
+<p><strong>部品の●印（丸いくぼみ）を、基板のシルク印刷の三角印（▶・▼）に合わせます。</strong></p>
+<p><img src="photos/ic-marks.svg" alt="赤丸の中の印を合わせる。U2は左下の●と基板の▶、U3は左上の●と基板の▼。"></p>
+<p>赤丸が目印です。拡大写真は青いv2基板ですが、U2・U3の位置と向きは白いv3基板と同じです。</p>
+<h3>背の低い部品から順に取り付ける</h3>
+<ol>
+<li><strong>U2・U3</strong>　対角にある2本の脚を仮止めし、各脚がパッドの中央に載ったら残りをはんだ付けします。</li>
+<li><strong>J5</strong>　ケーブルの差込口を基板の手前に向けます。両端の固定金具を仮止めし、22本の端子がずれていないか確認してから、端子と固定金具を仕上げます。樹脂のロックにこてを当てないでください。</li>
+<li><strong>U1</strong>　Tinyの小さなケーブル差込口を奥のUSB側に向けます。左上の5Vを基板の三角印に合わせ、対角を仮止めします。浮きがなければ外周の半穴と基板のパッドを全23か所はんだ付けします。</li>
+</ol>
+<h3>左右の違いを仕上げる</h3>
+<ol start="4">
+<li><strong>JP2</strong>　左手用だけ、上下のパッドをはんだでつなぎます。右手用は開放のままです。</li>
+<li><strong>J1／J7</strong>　基板を裏返し、ジャックをJ1またはJ7の「BOTTOM」の枠に合わせます。位置決め突起を穴に入れ、ケースの開口と合うことを仮組みで確認します。基板に密着させて表から4端子をはんだ付けします。</li>
+</ol>
+<blockquote>
+<p>拡大鏡などで、隣の端子にはんだがつながっていないか、端子が浮いていないかを確認します。</p>
+</blockquote>
+<h3>ケースへの組み付け前にFWを書き込む</h3>
+<p>ケースを閉じるとUSB小基板の <strong>BOOTボタン</strong> を押せなくなるので、先にFWを書き込みます。</p>
+<p><a href="https://github.com/nykxx/vial-qmk/releases">github.com/nykxx/vial-qmk/releases</a> で <code>realball-v</code> から始まる最新のリリースを開き、<strong>Assets</strong> から次のどちらかをダウンロードします。</p>
+<ul>
+<li><strong>LEDなし</strong>（RGB基板でLED未実装の場合も含む）　<code>nayu_realball_standard_vial.uf2</code></li>
+<li><strong>LEDあり</strong>　<code>nayu_realball_rgb_vial.uf2</code></li>
+</ul>
+<ol>
+<li>TinyとUSB小基板を付属ケーブルでつなぎます。USB小基板の <strong>BOOT</strong> を押しながら通信用USBケーブルでPCに接続し、ボタンを離します。</li>
+<li>PCに表示された <strong>RPI-RP2</strong> ドライブに、ダウンロードしたUF2ファイルをコピーします。</li>
+<li>ドライブが消えてTinyが再起動したらUSBを抜き、もう片方にも同じUF2を書き込みます。</li>
+</ol>
+</section>
+<section id="step-3"><h2>03　電極基板にFFCをつなぎ、トップケースに組み込む</h2>
+<blockquote>
+<p><strong>電極基板をトップケースに固定すると、電極基板側のコネクタにFFCを差し込めません。</strong> 必ず先に22極FFCを接続してください。</p>
+</blockquote>
+<ol>
+<li><strong>電極基板に22極FFCをつなぐ</strong>　コネクタのロックを開け、FFCを奥までまっすぐ差し込みます。左右の差し込み深さがそろったらロックします。反対側は手順04で制御基板につなぎます。</li>
+<li><strong>電極基板をトップケースに固定する</strong>　FFCがロックされていることを確認し、ラバードームと円すいばねがずれないように電極基板を固定します。FFCの先端は制御基板に届くように引き出しておきます。</li>
+</ol>
+<p>写真はLED付きの配線例です。上からUSB小基板、制御基板、電極基板の順に並んでいます。写真では中央の22極FFCの両端がつながっていますが、この段階では電極基板側だけを接続するに留めるほうがトップケースに組み込みやすいです。</p>
+<p><img src="photos/wiring.jpg" alt="ボトムケース奥のUSB小基板とTinyを細いケーブルで接続。中央の幅広いFFCは電極基板へ、右側の3本はLEDへつながる。"></p>
+<h3>USB小基板と制御基板をボトムケースに固定する</h3>
+<ol>
+<li><strong>USB小基板</strong>　USB-C端子をケース奥の窓に合わせます。端子が窓の中央に来る位置でねじを留めます。USB小基板に付属の8極ケーブルを接続します。</li>
+<li><strong>制御基板</strong>　部品面を上にして、四隅の穴をケースのねじ受けに合わせます。裏面のジャックが側面の穴に合い、基板が4つのねじ受けに均等に載ることを確認し、ねじで固定します。</li>
+<li><strong>8極ケーブル</strong>　8極ケーブルの反対側をRP2040-Tinyに接続します。ケーブルの余りは緩く曲げ、ねじ受けと基板の間やUSB-C端子の前に挟まないようにします。</li>
+</ol>
+<blockquote>
+<p><strong>基板が浮いたら、ねじで押し込まずに外します。</strong> ジャック付近の干渉を確認してください。裏面でジャックに隣接するねじ頭やスペーサーは直径5.8 mm以下です。</p>
+</blockquote>
+<h3>LED付き電極基板を使う場合</h3>
+<p>制御基板の <strong>J8</strong> と電極基板の <strong>J2</strong> を3本の絶縁線でつなぎます。両端とも <strong>1番は5V、2番はGND、3番はデータ</strong> です。ケースを開けられるように、配線の長さに余裕を持たせます。</p>
+</section>
+<section id="step-4"><h2>04　電極基板と制御基板を接続し、ケースを閉じる</h2>
+<h3>右手側のトラックボールセンサーを確認する</h3>
+<p>トラックボールを使う場合は、センサー基板の透明なレンズをボール側に向けます。反対側には、制御基板とつなぐ10極ケーブル用のコネクタ（J1）があります。</p>
+<p><img src="photos/sensor-lens.jpg" width="48%" alt="センサー基板のレンズ面。透明なレンズをボール側に向ける。"> <img src="photos/sensor-board.jpg" width="48%" alt="センサー基板の部品面。右端のコネクタが10極ケーブル用のJ1。"></p>
+<p><img src="photos/case.jpg" alt="ケースを開いた配線例。中央の22極FFCを緩く曲げ、左にセンサーのケーブルとLED線を通している。"></p>
+<h3>ケーブルを接続する</h3>
+<ol>
+<li><strong>制御基板のJ5</strong>　ロックを開け、電極基板につないだ22極FFCの反対側を奥までまっすぐ差し込み、ロックします。</li>
+<li><strong>ピンの対応</strong>　FFCをねじらず、ケースを閉じたときに基板の縁で緩いC字になるようにします。電極基板の1番が制御基板J5の22番、電極基板の22番がJ5の1番につながる向きです。</li>
+<li><strong>トラックボール付きの場合</strong>　制御基板のJ2とセンサー基板のJ1を10極ケーブルでつなぎます。こちらは<strong>1番同士</strong>です。逆にすると電源とGNDが入れ替わるため、通電前にテスターで確認します。</li>
+</ol>
+<h3>閉じる前と組み立て後の動作確認</h3>
+<ul>
+<li>USBを抜いた状態で、電源とGNDが短絡していないこと、電極基板と制御基板の対応するピン同士が導通していることを確認します。ケーブルがねじ受けやケースの縁に乗っていないか見ながら、トップケースをゆっくり下ろします。隙間が残る場合は開き直して配線を直します。</li>
+<li>USB-CとTRRSの差込口がケースに隠れていないことを確認し、ケースを固定します。</li>
+<li><strong>USBを抜いた状態で左右をTRRSでつなぎ、その後に片側だけUSBを挿します。</strong> 外すときはUSBが先です。通電中にTRRSケーブルを抜き差しすると、短絡して基板が破損するおそれがあります。組み立て後は、左右それぞれのキーと、取り付けたセンサーやLEDの動作を確認します。</li>
+</ul>
+</section>
+<a href="#top">ページの先頭へ ↑</a></article></div></main>
+<dialog aria-label="画像の拡大表示"><button type="button" aria-label="閉じる">×</button><img alt=""></dialog>
+<script src="../zoom.js"></script></html>

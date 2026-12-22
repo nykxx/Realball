@@ -1,0 +1,24 @@
+body{background:#edf5f2;font-size:16px;line-height:1.8}
+nav,.page{width:min(100%,880px);margin:0 auto;padding:24px clamp(16px,5vw,48px)}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:14px;font-weight:bold}
+nav a{color:#00695d}
+.page{height:auto;overflow:visible;margin-bottom:18px}
+.foot{position:static;margin-top:28px;border-top:1px solid #ccd9d5;padding-top:12px}
+.rules{margin:18px 0;padding:14px;border-radius:8px}
+svg{max-width:100%}
+.step{padding:16px 0}
+h2{margin-top:26px}
+h3{font-size:18px}
+@media(max-width:740px){
+.two,.step,.ph[data-photo]{display:block}
+.ph{margin:15px auto;max-width:420px}
+h1{font-size:23px}
+.rules b{font-size:16px}
+.rules li{grid-template-columns:26px 1fr;padding:9px 0}
+th,td,.pick td,thead th,.pick td b,td small{font-size:13px;overflow-wrap:anywhere;padding:4px 2px}
+table{table-layout:fixed}
+.jp ol,.rules span,.ph figcaption{font-size:14px}
+}
+h1,h2,h3,.rules b{text-wrap:balance}
+
+@media(max-width:420px){nav{font-size:12px}}

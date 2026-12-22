@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
+<title>Realball v3 RP2040 component side, USB at top</title>
+<rect width="900" height="300" rx="12" fill="#edf4f6"/>
+<g stroke="#46657a" stroke-width="2" fill="white">
+<rect x="160" y="19" width="580" height="262" rx="12"/>
+<circle cx="181" cy="40" r="10"/><circle cx="719" cy="40" r="10"/><circle cx="181" cy="260" r="10"/><circle cx="719" cy="260" r="10"/>
+<rect x="385" y="29" width="130" height="139" rx="4" fill="#175780"/>
+<path d="M423 29h54v12h-54z" fill="#fff"/>
+<path d="M370 232h160v46H370zM630 219h62v35h-62zM230 143h130v51H230zM226 212h46v53h-46z" fill="#20384c"/>
+<path d="M246 178h5v5h-5zM234 220h5v5h-5z" stroke="white"/>
+</g>
+<g fill="#ffeddf" stroke="#b04815" stroke-width="2"><rect x="160" y="60" width="81" height="55" rx="5"/><rect x="659" y="60" width="81" height="55" rx="5"/><rect x="336" y="71" width="18" height="32" rx="7"/><path d="M336 87h18M110 87h50M740 87h50"/></g>
+<g text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#963608">
+<text x="200" y="95">J7</text><text x="700" y="95">J1</text><text x="305" y="95">JP2</text>
+<text x="64" y="94">右手用</text><text x="836" y="94">左手用</text>
+<g fill="#385369" font-size="18"><text x="239" y="45">JP1</text><text x="649" y="47">J3</text><text x="690" y="160">J8</text><text x="185" y="193">J4</text></g>
+<g fill="white"><text x="450" y="68" font-size="16">USB</text><text x="450" y="108">U1</text><text x="450" y="139" font-size="17">RP2040-Tiny</text><text x="295" y="176">U2</text><text x="249" y="249" font-size="17">U3</text><text x="450" y="262">J5 / 22P</text><text x="661" y="244">J2</text></g></g></svg>
