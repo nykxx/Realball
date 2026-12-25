@@ -50,7 +50,7 @@ svg{display:block;width:100%}
 svg text{font-family:inherit}
 .jp{border:.6mm solid #1c1c1c;padding:2mm 3mm;margin-top:3mm}.jp ol{margin:0;padding-left:6mm;font-size:9.5pt;line-height:1.5}.jp li{margin:0}
 </style><link rel="stylesheet" href="screen.css" media="screen"></head><body>
-<nav><a href="../index.html">← ガイド一覧</a><a href="https://github.com/nykxx/zmk-config-realball">無線版のFW（ZMK）↗</a><a href="battery_guide.pdf">印刷用PDF ↓</a></nav>
+<nav><a href="../index.html">← ガイド一覧</a><a href="../xiao/index.html">無線版の組み立てガイド</a><a href="https://github.com/nykxx/zmk-config-realball">無線版のFW（ZMK）↗</a><a href="battery_guide.pdf">印刷用PDF ↓</a></nav>
 
 <section class="page">
 <h1>電池をつなぐ前に読んでください</h1>
@@ -63,7 +63,7 @@ svg text{font-family:inherit}
 <li><div><b>「保護回路付き」で「満充電4.2V」の電池だけを使う</b><span>この基板には、電池の使いすぎ（過放電）やショートを止める回路がありません。</span></div></li>
 </ol></div>
 
-<h2>あなたの電池はどれですか</h2>
+<h2 id="select">あなたの電池はどれですか</h2>
 <p>電池に書かれた容量（mAh）を見てA・B・Cを選び、<b>その行のとおりに</b>つないでください。JP1のはんだ付けとコネクタの取り付けは、3ページの手順で行います。</p>
 <table class="pick">
 <thead><tr><th>タイプ</th><th>電池の容量</th><th>コネクタを<br>付ける場所</th><th>JP1の<br>はんだ付け</th><th>XIAOの<br>USB-Cで充電</th><th>「1A charge」<br>で充電</th></tr></thead>
@@ -129,7 +129,7 @@ svg text{font-family:inherit}
 </section>
 
 <section class="page">
-<h2>取り付け（電池をつなぐ前に）</h2>
+<h2 id="install">取り付け（電池をつなぐ前に）</h2>
 <p>はんだ付けは、<b>電池をつながずに</b>行います。用意するもの：はんだごて、はんだ、ニッパー、テスター、絶縁テープ（カプトンテープなど）、コネクタ JST PH 2ピン横型（S2B-PH-K-S）1個。</p>
 
 <div class="step"><div><h3><i>手順1</i>電池のタイプを決め、USBを抜いてスイッチをOFFにする</h3>
@@ -166,7 +166,7 @@ svg text{font-family:inherit}
 </section>
 
 <section class="page">
-<h2>電池のつなぎ方</h2>
+<h2 id="connect">電池のつなぎ方</h2>
 <p>用意するもの：<b>テスター</b>（電圧計）。電池をつなぐ前に、もう一度USBを抜き、スイッチがOFFになっていることを確かめます。</p>
 <div class="step" style="border-top:0"><div><h3><i>手順4</i>電池の＋と－を、テスターで確かめる</h3>
 <svg viewBox="0 0 520 235" style="width:91mm" role="img" aria-label="基板の＋印の側に、電池の＋がくるようにする図">
@@ -194,7 +194,7 @@ svg text{font-family:inherit}
 </section>
 
 <section class="page">
-<h2>充電のしかた</h2>
+<h2 id="charge">充電のしかた</h2>
 <div style="display:block"><div><table>
 <thead><tr><th style="white-space:nowrap">タイプ</th><th>使う充電口</th><th>スイッチ</th><th>充電時間の目安</th></tr></thead>
 <tr><td><span class="tag A">A</span></td><td>XIAOのUSB-C</td><td><b>ON</b><br><small>OFFでは<br>充電されない</small></td><td>300mAhで<br>6時間以上</td></tr>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="448" viewBox="0 0 1280 448">
+<title>右手側の断面図。トップケースに付けたスライダーを、ボトムケース側のスイッチのつまみに合わせて下ろす。</title>
+<defs>
+  <g id="top" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M152 80h43v32h-43zM152 167h43v76h-43z" fill="#c4d1d5" stroke="#637981"/>
+    <path d="M209 85h110v78h-72v72h-38z" fill="#66cbb4" stroke="#00695d"/>
+    <path d="M108 107h43v19h141v27H151v20H108q-14-33 0-66z" fill="#eb9855" stroke="#9f4f0b"/>
+    <path d="M225 127l-8 25m26-25-8 25m26-25-8 25m26-25-8 25" stroke="#9f4f0b"/>
+  </g>
+  <g id="bottom" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M207 366h46v-7h198v50H207z" fill="#b1c9dc" stroke="#52758d"/>
+    <path d="M258 330h193v25H258z" fill="#306581" stroke="#21475a"/>
+    <path d="M324 273h93v56h-93z" fill="#193448" stroke="#122f36"/>
+    <path d="M255 292h69v24h-69z" fill="#fbbc5c" stroke="#9f4f0b"/>
+  </g>
+</defs>
+<rect width="628" height="448" rx="20" fill="#eff6f5"/>
+<rect x="652" width="628" height="448" rx="20" fill="#eff6f5"/>
+<g font-family="sans-serif" font-size="29" font-weight="bold" fill="#122f36">
+  <text x="27" y="46">①　両方とも手前（OFF）に合わせる</text>
+  <use href="#top"/>
+  <use href="#bottom"/>
+  <path d="M333 111h40m-68 193h-29l-65 16H158" stroke="#213e49" stroke-width="2.5" fill="none"/>
+  <g fill="#00695d"><text x="384" y="120">スライダー</text>
+    <path d="M278 186h14v59h17l-24 28-24-28h17z"/>
+  </g>
+  <text x="40" y="329" fill="#8b4108">つまみ</text>
+  <text x="470" y="310" font-size="26">スイッチ</text>
+  <text x="470" y="352" font-size="26">制御基板</text>
+  <g transform="translate(652 0)">
+    <text x="27" y="46">②　つまみを切り欠きに収める</text>
+    <use href="#top" y="122"/>
+    <use href="#bottom"/>
+    <g stroke="#213e49" stroke-width="2.5" fill="none">
+      <path d="M175 218v-92H88M126 259v-59H66M270 289l66-63h82"/>
+    </g>
+    <g fill="#213e49"><circle cx="175" cy="218" r="5"/><circle cx="126" cy="259" r="5"/><circle cx="270" cy="289" r="5"/></g>
+    <text x="28" y="112">トップケース</text>
+    <text x="27" y="187" fill="#8b4108" font-size="26">M2ねじ</text>
+    <text x="429" y="235" fill="#00695d">切り欠き</text>
+    <text x="237" y="396" font-size="26">ボトムケース</text>
+  </g>
+</g>
+</svg>

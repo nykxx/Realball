@@ -5,9 +5,9 @@
 <link rel="stylesheet" href="../style.css">
 <header id="top"><div><a class="brand" href="../index.html"><i></i>Realball</a>
 <a href="https://github.com/nykxx/vial-qmk/releases">FW配布先 ↗</a>
-<a class="pdf" href="Realball-v3-RP.pdf">印刷用PDF ↓</a></div></header>
+<a class="pdf" href="Realball-RP.pdf">印刷用PDF ↓</a></div></header>
 <main>
-<div class="hero"><div><small>REALBALL V3　 /　 RP2040-TINY</small>
+<div class="hero"><div><small>Realball　 /　 RP2040-TINY</small>
 <h1>有線版の<br>組み立てガイド</h1>
 <a href="#step-1">手順を読む ↓</a></div>
 <img src="photos/case.jpg" alt="上下のケースを開いたRealballの内部配線"></div>
@@ -74,7 +74,7 @@
 <td align="right">1個</td>
 </tr>
 </tbody></table>
-<p>片手ごとに22極FFC、USB小基板と制御基板の固定ねじ、ケースを用意します。左右の接続にはストレート結線の4極TRRSケーブルを1本使います。</p>
+<p>片手ごとに22極FFC、USB小基板と制御基板の固定ねじ、ケースを用意します。左右の接続にはストレート結線の4極TRRSケーブルを1本使います。右手にトラックボールを付ける場合は、センサー基板、PAW3395DM-T6QU、透明レンズ（LM19-LSI）、10極FFC（0.5 mmピッチ）も必要です。</p>
 <h3>標準構成で実装しない部品</h3>
 <p>制御基板のJ3（I²C用）、R3・R4（I²Cのプルアップ抵抗）、J4（デバッグ用）は実装しません。LEDを使わない場合はJ8も空けておきます。</p>
 <p>標準の東プレ製スイッチでは、ハウジングとラバードームが光を遮ります。LEDを使わない場合、電極基板に取り付ける部品は<strong>22極FFCコネクタだけ</strong>です。LEDやコンデンサは不要です。</p>
@@ -86,7 +86,7 @@
 <h3>U2・U3の向きを確認する</h3>
 <p><strong>部品の●印（丸いくぼみ）を、基板のシルク印刷の三角印（▶・▼）に合わせます。</strong></p>
 <p><img src="photos/ic-marks.svg" alt="赤丸の中の印を合わせる。U2は左下の●と基板の▶、U3は左上の●と基板の▼。"></p>
-<p>赤丸が目印です。拡大写真は青いv2基板ですが、U2・U3の位置と向きは白いv3基板と同じです。</p>
+<p>赤丸が目印です。U2・U3の位置と向きは、拡大写真の青い基板と白い基板で共通です。</p>
 <h3>背の低い部品から順に取り付ける</h3>
 <ol>
 <li><strong>U2・U3</strong>　対角にある2本の脚を仮止めし、各脚がパッドの中央に載ったら残りをはんだ付けします。</li>
@@ -103,10 +103,10 @@
 </blockquote>
 <h3>ケースへの組み付け前にFWを書き込む</h3>
 <p>ケースを閉じるとUSB小基板の <strong>BOOTボタン</strong> を押せなくなるので、先にFWを書き込みます。</p>
-<p><a href="https://github.com/nykxx/vial-qmk/releases">github.com/nykxx/vial-qmk/releases</a> で <code>realball-v</code> から始まる最新のリリースを開き、<strong>Assets</strong> から次のどちらかをダウンロードします。</p>
+<p><a href="https://github.com/nykxx/vial-qmk/releases">github.com/nykxx/vial-qmk/releases</a> でRealballの最新リリースを開き、<strong>Assets</strong> からLEDの有無に合わせてVialのFWをダウンロードします。</p>
 <ul>
-<li><strong>LEDなし</strong>（RGB基板でLED未実装の場合も含む）　<code>nayu_realball_standard_vial.uf2</code></li>
-<li><strong>LEDあり</strong>　<code>nayu_realball_rgb_vial.uf2</code></li>
+<li><strong>Standard</strong>（LEDなし。RGB基板でLED未実装の場合も含む）　<code>nayu_realball_standard_vial.uf2</code></li>
+<li><strong>RGB</strong>（LEDあり）　<code>nayu_realball_rgb_vial.uf2</code></li>
 </ul>
 <ol>
 <li>TinyとUSB小基板を付属ケーブルでつなぎます。USB小基板の <strong>BOOT</strong> を押しながら通信用USBケーブルでPCに接続し、ボタンを離します。</li>
@@ -137,9 +137,14 @@
 <p>制御基板の <strong>J8</strong> と電極基板の <strong>J2</strong> を3本の絶縁線でつなぎます。両端とも <strong>1番は5V、2番はGND、3番はデータ</strong> です。ケースを開けられるように、配線の長さに余裕を持たせます。</p>
 </section>
 <section id="step-4"><h2>04　電極基板と制御基板を接続し、ケースを閉じる</h2>
-<h3>右手側のトラックボールセンサーを確認する</h3>
-<p>トラックボールを使う場合は、センサー基板の透明なレンズをボール側に向けます。反対側には、制御基板とつなぐ10極ケーブル用のコネクタ（J1）があります。</p>
-<p><img src="photos/sensor-lens.jpg" width="48%" alt="センサー基板のレンズ面。透明なレンズをボール側に向ける。"> <img src="photos/sensor-board.jpg" width="48%" alt="センサー基板の部品面。右端のコネクタが10極ケーブル用のJ1。"></p>
+<h3>センサーをはんだ付けする（右手にトラックボールを付ける場合）</h3>
+<ol>
+<li>センサー基板を<strong>白い10極コネクタ（J1）が右</strong>に来るように置きます。<strong>「PAW3395DM-T6QU」が左から右に読める向き</strong>でセンサーを差し込みます。</li>
+<li>基板を裏返し、<strong>「LENS SIDE」と印刷された面</strong>で16本の脚（8本×2列）をはんだ付けします。光学窓にフラックスを付けないでください。</li>
+<li>光学窓に保護テープがあれば、基板を立ててはがします。「LENS SIDE」の文字を手前にし、<strong>大きな丸いレンズが手前</strong>に来る向きで、レンズの突起をセンサーの穴に合わせます。</li>
+<li><strong>レンズをボール側に、J1の差込口を奥（キー側）に向けて</strong>センサー基板を固定します。</li>
+</ol>
+<p><img src="photos/sensor-board.jpg" width="48%" alt="センサー基板の部品面。白いコネクタが右、PAW3395DM-T6QUの刻印が上で左から右に読める。"> <img src="photos/sensor-lens.jpg" width="48%" alt="レンズ面。LENS SIDEの文字を手前にすると、中央の2つの光学部のうち大きな丸いレンズが手前に来る。"></p>
 <p><img src="photos/case.jpg" alt="ケースを開いた配線例。中央の22極FFCを緩く曲げ、左にセンサーのケーブルとLED線を通している。"></p>
 <h3>ケーブルを接続する</h3>
 <ol>

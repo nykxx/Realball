@@ -16,10 +16,12 @@ h1,h2,h3{line-height:1.42;text-wrap:balance}
 h1{font-size:clamp(30px,4vw,46px);margin:12px 0}
 .home>p{margin:0;color:#50656b}
 .cards,.hero,.columns{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
-.cards section{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;padding-bottom:23px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:2%}
+.cards section{container-type:inline-size;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;padding-bottom:23px}
 .cards img{display:block;width:100%;aspect-ratio:1.83;object-fit:cover;margin-bottom:22px}
 .cards :is(small,h2,p,.paper){margin-inline:6%}
-.cards h2{font-size:clamp(19px,2vw,24px);margin-block:8px;color:var(--ink)}
+.cards small{display:block;font-size:clamp(11px,4.2cqi,13px)}
+.cards h2{font-size:clamp(16px,6.6cqi,22px);margin-block:8px;color:var(--ink)}
 .cards p{margin-top:0;color:#435e63;font-size:15px;flex:1}
 .paper{font-size:14px;font-weight:650;border-top:1px solid var(--line);padding-top:16px}
 .hero{background:var(--mist);align-items:center;border-radius:15px;overflow:hidden}

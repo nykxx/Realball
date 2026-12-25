@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realball（無線版）の組み立て手順</title>
+<link rel="stylesheet" href="../style.css">
+<header id="top"><div><a class="brand" href="../index.html"><i></i>Realball</a>
+<a href="https://github.com/nykxx/zmk-config-realball">FW配布先 ↗</a>
+<a class="pdf" href="Realball-XIAO.pdf">印刷用PDF ↓</a></div></header>
+<main>
+<div class="hero"><div><small>Realball　 /　 XIAO nRF52840 PLUS</small>
+<h1>無線版の<br>組み立てガイド</h1>
+<a href="#step-1">手順を読む ↓</a></div>
+<img src="photos/j11.jpg" alt="XIAOと電源スイッチを取り付けた無線版の制御基板"></div>
+<div class="columns">
+<nav aria-label="目次"><small>組み立て手順</small><a href="#step-1"><b>01</b>左右を決めて部品をそろえる</a>
+<a href="#step-2"><b>02</b>制御基板にはんだ付けする</a>
+<a href="#step-3"><b>03</b>電池用コネクタとセンサーを取り付け、ZMKを書き込む</a>
+<a href="#step-4"><b>04</b>ケースに組み込み、無線での動作を確認する</a></nav>
+<article><p>Realballの無線版は、左右に1枚ずつXIAO nRF52840 Plusを使います。先に<a href="../battery/index.html">バッテリーガイド</a>で電池のタイプを確認してください。<strong>電池をつなぐのは、はんだ付けと配線が終わる手順04以降がよいです。</strong></p>
+<section id="step-1"><h2>01　左右を決めて部品をそろえる</h2>
+<p><img src="layout.svg" alt="手はんだ前の制御基板。奥にU1、手前中央にJ5。黄色い枠は左端が右手用のSW1、右端が左手用のSW2。"></p>
+<p>制御基板を2枚並べ、部品面を上にして<strong>XIAOを載せる出っ張りを奥</strong>に向けます。標準ケースでは左右の電源スイッチが向かい合います。ケースの長穴と位置を合わせ、基板に左右の目印を付けます。</p>
+<table>
+<thead>
+<tr>
+<th>左右</th>
+<th>スイッチ</th>
+<th>電極基板</th>
+<th>接続先</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>左手用</td>
+<td>右端の <strong>SW2</strong></td>
+<td>下面にJ1</td>
+<td>右手側</td>
+</tr>
+<tr>
+<td>右手用</td>
+<td>左端の <strong>SW1</strong></td>
+<td>下面にJ2</td>
+<td>PC</td>
+</tr>
+</tbody></table>
+<p>左下の<strong>JP1は電池用</strong>です。左右は手順03で書き込むファームウェア（FW）で決まります。</p>
+<h3>手はんだする部品（片手分）</h3>
+<table>
+<thead>
+<tr>
+<th>取り付け先</th>
+<th>部品・型番</th>
+<th align="right">数量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>U1</td>
+<td>Seeed Studio XIAO nRF52840 Plus</td>
+<td align="right">1枚</td>
+</tr>
+<tr>
+<td>U2</td>
+<td>74HC4051D（16ピン）</td>
+<td align="right">1個</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>TLV9051SIDBVR（6ピン）</td>
+<td align="right">1個</td>
+</tr>
+<tr>
+<td>制御基板のJ5、電極基板のJ1またはJ2</td>
+<td>Molex 200528-0220（22極、1 mmピッチ）</td>
+<td align="right">2個</td>
+</tr>
+<tr>
+<td>SW1またはSW2</td>
+<td>C&amp;K PCM12SMTR</td>
+<td align="right">1個</td>
+</tr>
+<tr>
+<td>J8またはJ11</td>
+<td>JST PH 横型2ピン（S2B-PH-K-S）</td>
+<td align="right">1個</td>
+</tr>
+</tbody></table>
+<p>充電IC（U5）の放熱パッドは手順02で確認します。J3・J4・R3・R4は空けておきます。</p>
+</section>
+<section id="step-2"><h2>02　制御基板にはんだ付けする</h2>
+<p><strong>USBと電池を外し、J5を手前に置きます。</strong> 左右で取り付け位置が変わるのは電源スイッチです。</p>
+<h3>U2とU3の向きを確認してはんだ付けする</h3>
+<p><img src="photos/ic-marks.svg" alt="左の写真はJ5を手前にしたU2。右は基板を180°回してJ5を奥にしたU3。「T51S」が左から読め、左下の1番ピンが三角印に合う。"></p>
+<ul>
+<li><strong>U2</strong>　J5を手前にして、右下の丸いくぼみを基板の▲に合わせます。</li>
+<li><strong>U3</strong>　基板を180°回してJ5を奥にし、<strong>「T51S」が左から右に読める向き</strong>に置きます。左下の脚が1番ピンで、基板の▶に合います。</li>
+</ul>
+<p>ICは1個ずつ、対角の2本を仮止めし、各脚がパッドの中央に載ったら残りをはんだ付けします。</p>
+<h3>J5に22極FFCコネクタを取り付ける</h3>
+<p><img src="photos/j5-position.jpg" width="48%" alt="J5の位置合わせ。黒いロックが基板の手前に来るように置く。"> <img src="photos/j5-solder.jpg" width="48%" alt="はんだ付け後のJ5。左端の端子が基板の三角印の位置にある。"></p>
+<p><strong>J5を手前に戻します。</strong> 差込口を手前に向け、左端の脚を▼に合わせます。両端の固定金具を仮止めし、22本の端子の位置を確認してから端子と固定金具をはんだ付けします。ロックにこてを当てないでください。</p>
+<h3>電源スイッチとXIAOを取り付ける</h3>
+<ol>
+<li><strong>電源スイッチ</strong>　手順01で選んだSW1かSW2の片方だけに取り付けます。つまみを基板の外側に向け、位置決め突起を穴に入れます。端子と固定金具をはんだ付けし、つまみを手前（OFF）にします。</li>
+<li><strong>U1（XIAO）</strong>　USB-Cを奥に向け、白い枠に合わせて対角を仮止めします。浮きがなければ左右の縁をはんだ付けします。大きな端子の間にある小さな端子も含め、左13か所、右10か所です。</li>
+</ol>
+<p><img src="photos/xiao.jpg" width="48%" alt="表側。XIAOのUSB-Cを奥に向け、左右の細かい端子もはんだ付けする。"> <img src="photos/bat.jpg" width="48%" alt="裏側。XIAOの下の四角い開口から、左右の半穴とBATパッドをそれぞれはんだ付けした状態。"></p>
+<h3>基板を裏返し、XIAOの電池端子とU5の放熱パッドを確認する</h3>
+<ul>
+<li><strong>XIAOの電池端子</strong>　右の写真のように、四角い開口の両側の半穴とXIAOのBAT＋・BAT−をそれぞれはんだ付けします。<strong>左右を短絡させないように注意してください。</strong></li>
+<li><strong>充電IC（U5）</strong>　標準の発注データでは、はんだペーストの指定は外周8端子だけです。<a href="https://www.toppwr.com/uploadfile/file/20240125/65b1c5246d0a0.pdf#page=16">IC底面の放熱パッド</a>が未接合なら、U5の真裏の長穴からはんだを流し、放熱パッドと穴の内壁のめっきをつなぎます。最初からつながっているとは思いますが、念の為です。</li>
+</ul>
+</section>
+<section id="step-3"><h2>03　電池用コネクタとセンサーを取り付け、ZMKを書き込む</h2>
+<h3>電池に合わせてJP1とコネクタを選ぶ</h3>
+<p><img src="photos/j8.jpg" width="48%" alt="J8に白いコネクタを取り付けた例。J11は空き。"> <img src="photos/j11.jpg" width="48%" alt="J11に白いコネクタを取り付けた例。J8は空き。"></p>
+<p>右手用（SW1）の例です。左は<strong>J8</strong>、右は<strong>J11</strong>に白いコネクタを取り付けています。</p>
+<ol>
+<li><a href="../battery/index.html#select">電池別の早見表</a>でコネクタの位置とJP1の接続先（LeftまたはRight）を確認します。</li>
+<li><a href="../battery/index.html#install">取り付け手順</a>に従い、JP1の中央と指定の側をはんだでつなぎ、白いコネクタを<strong>1個だけ</strong>取り付けます。裏に出たピンは短く切り、電池に触れそうな部分を絶縁テープで覆います。</li>
+<li><strong>電池はまだ挿しません。</strong> 隣の端子がはんだでつながっていないか、脚が浮いていないかを拡大して確認します。テスターで電源とGNDの短絡がないことを確かめます。</li>
+</ol>
+<h3>センサーをはんだ付けする（右手にトラックボールを付ける場合）</h3>
+<p><img src="../wired/photos/sensor-board.jpg" width="48%" alt="センサー基板の部品面。白いコネクタが右、PAW3395DM-T6QUの刻印が上で左から右に読める。"> <img src="../wired/photos/sensor-lens.jpg" width="48%" alt="レンズ面。LENS SIDEの文字を手前にすると、中央の2つの光学部のうち大きな丸いレンズが手前に来る。"></p>
+<ol>
+<li>センサー基板を<strong>白い10極コネクタ（J1）が右</strong>に来るように置きます。<strong>「PAW3395DM-T6QU」が左から右に読める向き</strong>でセンサーを差し込みます。</li>
+<li>基板を裏返し、<strong>「LENS SIDE」と印刷された面</strong>で16本の脚（8本×2列）をはんだ付けします。光学窓にフラックスを付けないでください。</li>
+<li>光学窓に保護テープがあれば、基板を立ててはがします。「LENS SIDE」の文字を手前にし、<strong>大きな丸いレンズが手前</strong>に来る向きで、レンズの突起をセンサーの穴に合わせます。</li>
+</ol>
+<h3>左右のファームウェアを用意する</h3>
+<p>GitHubにサインインし、<a href="https://github.com/nykxx/zmk-config-realball/actions/workflows/build.yml">GitHub Actions</a>で成功したビルドの <strong>Artifacts</strong> から <strong>firmware</strong> をダウンロードして展開します。<strong>左手用</strong>（SW2）は末尾が <code>_left.uf2</code>、<strong>右手用</strong>（SW1）は <code>_right.uf2</code> です。</p>
+<p><code>settings_reset</code> は設定を消去するため、通常は使いません。配布期限切れの場合は<a href="https://github.com/nykxx/zmk-config-realball#%E3%83%93%E3%83%AB%E3%83%89">ビルド手順</a>を、トラックボールを省く場合は<a href="https://github.com/nykxx/zmk-config-realball#%E5%B7%A6%E5%8F%B3%E3%81%AE%E6%8B%A1%E5%BC%B5%E7%AB%AF%E5%AD%90">FWの設定方法</a>を参照してください。</p>
+<h3>ケースを閉じる前に書き込む</h3>
+<p><img src="photos/reset.svg" alt="赤丸がXIAOのRESETボタン。USB-Cのすぐ左にRSTと印刷されている。"></p>
+<ol>
+<li>左手用の<strong>XIAOのUSB-C</strong>を、通信用ケーブルでPCにつなぎます。側面の「1A charge」は充電専用ですので注意してください。</li>
+<li>USB-Cのすぐ左にある<strong>RSTボタンを素早く2回</strong>押します。PCにドライブが現れたら、左手用のUF2をコピーします。</li>
+<li>ドライブが消えてXIAOが再起動したらUSBを抜きます。右手用にも同じ手順で<strong>右手用のUF2</strong>を書き込み、USBを抜きます。</li>
+</ol>
+</section>
+<section id="step-4"><h2>04　ケースに組み込み、無線での動作を確認する</h2>
+<h3>トップケースに電極基板を取り付ける</h3>
+<blockquote>
+<p><strong>電極基板を固定する前に、22極FFCをつなぎます。</strong> ケースに収めてからでは差し込めません。</p>
+</blockquote>
+<ol>
+<li>電極基板を左右のケースに合わせ、キースイッチがつく側と反対の面（左手用はJ1、右手用はJ2）にだけ22極コネクタをはんだ付けします。差込口は基板の縁に向けます。</li>
+<li>ロックを開き、FFCの金属接点を基板側に向け、左右均等に奥まで差し込んでロックします。もう一端は引き出しておきます。</li>
+<li>電極基板をトップケースに入れてネジ止めします。このとき、ラバードームと円すいばねがずれないように注意してください。FFCケーブルを電極基板に取り付けておくことを忘れないでください。基板をケースに入れる際、FFCケーブルがコネクタから抜けないように注意してください。初回は曲げグセがついていないので少し硬いですが、コネクタから出てすぐに、きれいにまっすぐ折るようにしてケースに収めます。</li>
+</ol>
+<h3>スライダーと制御基板を上下のケースに取り付ける</h3>
+<p><img src="slider.svg" alt="右手用の断面図。トップケースの内側に固定したスライダーと、ボトムケース側の電源スイッチをともにOFFに合わせ、切り欠きにつまみが収まるようにケースを閉じる。"></p>
+<ol>
+<li><strong>トップケース</strong>　側面の長穴の内側にスライダーを当て、外側からM2×4 mmのねじで留めます。ねじの頭を持って前後に動かし、手前（OFF）に寄せます。</li>
+<li><strong>ボトムケース</strong>　電池はつながずにくぼみに収め、線を引き出します。制御基板のUSB-Cを奥の窓に合わせ、電池や線を挟んでいないことを確認して四隅をねじで留めます。</li>
+</ol>
+<h3>ケーブルをつなぎ、導通を確認する</h3>
+<table>
+<thead>
+<tr>
+<th>ケーブル</th>
+<th>つなぐ場所</th>
+<th>ピンの対応</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>22極（電極）</td>
+<td>電極基板から制御基板のJ5へ</td>
+<td><strong>1番と22番、22番と1番</strong></td>
+</tr>
+<tr>
+<td>10極（センサー）</td>
+<td>センサー基板のJ1から制御基板のJ2へ</td>
+<td><strong>1番同士、10番同士</strong></td>
+</tr>
+</tbody></table>
+<p>22極FFCは緩くC字に折り返し、接点を基板側に向けてJ5に挿します。センサー基板は<strong>レンズをボール側に、J1の差込口を奥（キー側）に向けて</strong>固定します。<strong>10極ケーブルを逆につなぐと電源とGNDが短絡します。</strong> ロックを閉じ、通電前にテスターで表のとおりに導通することを確かめます。</p>
+<p>右手側はこのタイミングでトラックボールセンサーも取り付けます。センサー取り付け後にトラックボール用のケースを被せて裏からネジ止めします。</p>
+<h3>電池をつなぎ、ケースを閉じる</h3>
+<ol>
+<li><strong>USBをすべて抜き、スイッチをOFF</strong>にします。<a href="../battery/index.html#connect">電池のつなぎ方</a>に従って極性を確認し、電池をつないで初回の通電確認をします。異常がなければいったんOFFに戻します。</li>
+<li><strong>スライダーと電源スイッチを手前（OFF）にそろえます。</strong> つまみをスライダーの切り欠きに合わせ、配線を挟まずにケースをはめ込みます。閉じにくいときは位置を確認します。</li>
+<li><strong>キーを離したまま</strong>左右のスイッチを奥（ON）にします。PCのBluetooth設定で <strong>Realball</strong> を選び、右手側とペアリングします。左右各21キーと、取り付けたトラックボールの動作を確認します。</li>
+</ol>
+<p>充電の前に<a href="../battery/index.html#charge">電池のタイプ別の充電方法</a>を確認してください。</p>
+</section>
+<a href="#top">ページの先頭へ ↑</a></article></div></main>
+<dialog aria-label="画像の拡大表示"><button type="button" aria-label="閉じる">×</button><img alt=""></dialog>
+<script src="../zoom.js"></script></html>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300">
-<title>Realball v3 RP2040 component side, USB at top</title>
+<title>Realball RP2040 component side, USB at top</title>
 <rect width="900" height="300" rx="12" fill="#edf4f6"/>
 <g stroke="#46657a" stroke-width="2" fill="white">
 <rect x="160" y="19" width="580" height="262" rx="12"/>
